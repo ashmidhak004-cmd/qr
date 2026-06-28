@@ -35,7 +35,12 @@ SCENARIOS = {
     'scareware': {'category': 'hacking', 'next': 'wifi-snare'},
     'wifi-snare': {'category': 'hacking', 'next': 'job-scam'},
     'job-scam': {'category': 'misc', 'next': 'grandparent-call'},
-    'grandparent-call': {'category': 'misc', 'next': None}
+    'grandparent-call': {'category': 'misc', 'next': 'tampering-documents'},
+    'tampering-documents': {'category': 'misc', 'next': 'cyber-terrorism'},
+    'cyber-terrorism': {'category': 'misc', 'next': 'dishonest-device'},
+    'dishonest-device': {'category': 'misc', 'next': 'intermediary-failure'},
+    'intermediary-failure': {'category': 'misc', 'next': 'not-it-act'},
+    'not-it-act': {'category': 'misc', 'next': None}
 }
 
 # Category to list of scenarios mapping
@@ -54,7 +59,12 @@ CATEGORY_SCENARIOS = {
     ],
     'misc': [
         {'id': 'job-scam', 'title': 'The Too-Easy Job', 'desc': 'Detect task-based career scams on messaging services.', 'icon': 'fa-solid fa-briefcase'},
-        {'id': 'grandparent-call', 'title': 'The Urgent Phone Call', 'desc': 'Block family voice clone emergency hoaxes.', 'icon': 'fa-solid fa-phone-volume'}
+        {'id': 'grandparent-call', 'title': 'The Urgent Phone Call', 'desc': 'Block family voice clone emergency hoaxes.', 'icon': 'fa-solid fa-phone-volume'},
+        {'id': 'tampering-documents', 'title': 'Source Document Tampering', 'desc': 'Spot dangerous code and configuration changes inside your workplace systems.', 'icon': 'fa-solid fa-file-code'},
+        {'id': 'cyber-terrorism', 'title': 'Cyber Terrorism Campaign', 'desc': 'Learn how malicious online propaganda targets critical infrastructure and national safety.', 'icon': 'fa-solid fa-burst'},
+        {'id': 'dishonest-device', 'title': 'Dishonest Device Receipt', 'desc': 'Understand the risks of knowingly using stolen or hacked devices and accounts.', 'icon': 'fa-solid fa-laptop'},
+        {'id': 'intermediary-failure', 'title': 'Offence by Intermediary', 'desc': 'See when a platform must act and what happens when it does not.', 'icon': 'fa-solid fa-server'},
+        {'id': 'not-it-act', 'title': 'Not an IT Act Offence', 'desc': 'Recognize online disputes that are governed by other laws instead of the IT Act.', 'icon': 'fa-solid fa-gavel'}
     ]
 }
 

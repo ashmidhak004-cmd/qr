@@ -1,8 +1,4 @@
-{% extends "base.html" %}
-
-{% block title %}Interactive {{ fraud.title }} Simulator – CyberSafe QR{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Interactive {{ fraud.title }} Simulator – CyberSafe QR{% endblock %} {% block content %}
 <main class="scenarios-container" style="margin-top: 20px; min-height: 90vh;">
     <!-- Navigation back button -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
@@ -43,32 +39,54 @@
     <!-- 2. Interactive Scam Simulation Section -->
     <section class="simulator-interactive-area" style="margin-bottom: 50px;">
         <div class="section-header" style="text-align: left; margin-bottom: 25px; max-width: 100%;">
-            <h3>Scam Call Simulator</h3>
-            <p>A simulated telephone call from an unknown number. Interact to see the consequences of your choices.</p>
+            <h3>Scam Chat Simulator</h3>
+            <p>A realistic scam conversation in an instant messaging app. Open the chat and respond to the scammer's messages.</p>
         </div>
 
         <div class="simulation-viewport" style="background: var(--white); border-radius: var(--border-radius); border: 1px solid rgba(101,146,135,0.15); box-shadow: var(--card-shadow); min-height: 480px; overflow: hidden; position: relative;">
-            
-            <!-- RINGING PHASE -->
-            <div id="phase-ringing" class="sim-phase" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; height: 100%;">
-                <div class="phone-ring-container" style="position: relative; margin-bottom: 40px; display: inline-block;">
-                    <div class="ring-pulse ring-1"></div>
-                    <div class="ring-pulse ring-2"></div>
-                    <div class="phone-icon-box" style="width: 90px; height: 90px; border-radius: 50%; background: #e67e22; color: white; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; box-shadow: 0 10px 25px rgba(230,126,34,0.4); z-index: 2; position: relative; animation: phoneVibrate 0.6s infinite ease-in-out;">
-                        <i class="fa-solid fa-phone-volume"></i>
+
+            <!-- INCOMING CHAT PREVIEW -->
+            <div id="phase-ringing" class="sim-phase" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; height: 100%;">
+                <div class="incoming-chat-preview" style="width: 100%; max-width: 720px; border-radius: 24px; border: 1px solid rgba(101,146,135,0.12); box-shadow: var(--card-shadow); padding: 24px; background: rgba(246,251,247,0.95); text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <div class="chat-preview-avatar" style="width: 52px; height: 52px; border-radius: 50%; background: rgba(230,126,34,0.15); color: #e67e22; display: flex; justify-content: center; align-items: center; font-size: 1.4rem;">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 800; color: var(--dark-text); font-size: 1rem;">{{ fraud.phone_caller }}</div>
+                                <div style="font-size: 0.85rem; color: var(--light-text);">{{ fraud.phone_number }}</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.82rem; color: var(--success-color); font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-circle"></i> 2 min ago
+                        </div>
+                    </div>
+                    <div class="preview-chat-bubble scammer-preview" style="background: #fff; border: 1px solid rgba(230,126,34,0.18); border-radius: 18px; padding: 18px; color: var(--dark-text); margin-bottom: 18px;">
+                        <div style="font-size: 0.9rem; line-height: 1.6;">{{ fraud.dialogue[0] }}</div>
+                        <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--light-text);">
+                            <span><i class="fa-solid fa-clock"></i> 11:23 AM</span>
+                            <span style="font-weight: 700; color: var(--success-color);">Attachment</span>
+                        </div>
+                        <div class="message-attachment" style="margin-top: 14px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(101,146,135,0.12); background: rgba(230,126,34,0.08); display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 1.1rem; color: var(--dark-text);"><i class="fa-solid fa-file-arrow-down"></i></span>
+                            <div>
+                                <div style="font-size: 0.9rem; font-weight: 700; color: var(--dark-text);">Shared link to verify transaction</div>
+                                <div style="font-size: 0.78rem; color: var(--light-text);">Tap to preview</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.95rem; color: var(--light-text); line-height: 1.55;">
+                        This chat preview shows how scammers initiate contact. Your decision below will change the conversation.
                     </div>
                 </div>
-                <h4 style="font-size: 1.3rem; color: var(--dark-text); margin-bottom: 8px;">{{ fraud.alert_tag }}</h4>
-                <p style="font-size: 1rem; color: var(--light-text); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">{{ fraud.phone_number }}</p>
-                <div style="font-style: italic; color: #e67e22; font-size: 0.95rem; margin-bottom: 40px; display: flex; align-items: center; gap: 8px; justify-content: center;">
-                    <span class="dot-blink"></span> {{ fraud.phone_caller }}
-                </div>
-                <div class="call-action-buttons" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+
+                <div class="call-action-buttons" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 28px;">
                     <button class="call-btn btn-decline" onclick="declineCall()" style="background: var(--danger-color); color: white; border: none; padding: 14px 32px; border-radius: 30px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 15px rgba(179,57,57,0.3); transition: var(--transition);">
-                        <i class="fa-solid fa-phone-slash"></i> Decline Alert
+                        <i class="fa-solid fa-message-slash"></i> Ignore Message
                     </button>
                     <button class="call-btn btn-accept" onclick="acceptCall()" style="background: var(--success-color); color: white; border: none; padding: 14px 32px; border-radius: 30px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 15px rgba(75,128,98,0.3); transition: var(--transition);">
-                        <i class="fa-solid fa-phone"></i> Answer Call
+                        <i class="fa-solid fa-message"></i> Open Chat
                     </button>
                 </div>
                 <p id="decline-warning-text" style="color: var(--danger-color); font-weight: 700; margin-top: 20px; display: none; opacity: 0; transition: opacity 0.4s; font-size: 0.9rem;">
@@ -81,16 +99,16 @@
                 <!-- Chat Header -->
                 <div class="chat-header-bar" style="background: rgba(101,146,135,0.06); padding: 15px 25px; border-bottom: 1px solid rgba(101,146,135,0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(230,126,34,0.15); color: #e67e22; display: flex; justify-content: center; align-items: center; font-size: 1.2rem;">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(230,126,34,0.15); color: #e67e22; display: flex; justify-content: center; align-items: center; font-size: 1.3rem;">
                             <i class="fa-solid fa-user-shield"></i>
                         </div>
                         <div>
                             <span style="font-weight: 700; color: var(--dark-text); font-size: 0.95rem; display: block;">{{ fraud.phone_caller }}</span>
-                            <span style="font-size: 0.75rem; color: var(--success-color); font-weight: 700; display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Call in Progress</span>
+                            <span style="font-size: 0.75rem; color: var(--success-color); font-weight: 700; display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Active Now</span>
                         </div>
                     </div>
                     <!-- Sound Toggle -->
-                    <button onclick="toggleMute()" id="sound-btn" style="background: none; border: none; font-size: 1.1rem; color: var(--primary-color); cursor: pointer; padding: 6px;" title="Toggle ringing feedback">
+                    <button onclick="toggleMute()" id="sound-btn" style="background: none; border: none; font-size: 1.1rem; color: var(--primary-color); cursor: pointer; padding: 6px;" title="Toggle chat notification sound">
                         <i class="fa-solid fa-volume-high"></i>
                     </button>
                 </div>
@@ -155,14 +173,13 @@
                         <i class="fa-solid fa-kit-medical" style="color: var(--primary-color);"></i> What should you do immediately?
                     </h4>
                     <p style="font-size: 0.9rem; color: var(--light-text); margin-bottom: 20px;">Animate and check off each step to complete this recovery procedure:</p>
-                    
+
                     <div class="checklist-grid" style="display: flex; flex-direction: column; gap: 12px;">
                         {% for item in fraud.emergency_checklist %}
                         <label class="checklist-item-wrapper" style="display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 8px 12px; background: var(--white); border-radius: 8px; border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s;">
                             <input type="checkbox" class="emergency-check" onchange="checkEmergencyItem()" style="width: 18px; height: 18px; accent-color: var(--primary-color); cursor: pointer;">
                             <span class="check-text" style="font-size: 0.95rem; font-weight: 700; color: var(--dark-text);">{{ item }}</span>
-                        </label>
-                        {% endfor %}
+                        </label> {% endfor %}
                     </div>
                 </div>
 
@@ -178,7 +195,7 @@
 
             <!-- SUCCESS OUTCOME (SAFE DECISION) -->
             <div id="outcome-safe" class="sim-phase" style="display: none; flex-direction: column; padding: 40px 30px; align-items: center; text-align: center; animation: slideDownFade 0.5s ease both;">
-                
+
                 <!-- Confetti Canvas Container -->
                 <canvas id="confetti-canvas" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index: 5;"></canvas>
 
@@ -241,8 +258,7 @@
             </div>
             {% if not loop.last %}
             <div class="flow-connector" style="display: flex; align-items: center; font-size: 1.2rem; color: var(--secondary-color);"><i class="fa-solid fa-circle-arrow-right"></i></div>
-            {% endif %}
-            {% endfor %}
+            {% endif %} {% endfor %}
         </div>
     </section>
 
@@ -252,7 +268,7 @@
             <h3>Key Warning Signs (Red Flags)</h3>
             <p>Hover over these cards to examine immediate warning indicators that signify an ongoing attack.</p>
         </div>
-        
+
         <div class="warning-signs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
             {% for sign in fraud.warning_signs %}
             <div class="warning-sign-card shake-hover" style="background: var(--white); padding: 24px; border-radius: 12px; border: 1px solid rgba(101,146,135,0.15); box-shadow: var(--card-shadow); text-align: center;">
@@ -359,18 +375,14 @@
         {% if fraud.next_id %}
         <a href="{{ url_for('financial_fraud_detail', fraud_id=fraud.next_id) }}" class="explore-btn" style="text-decoration: none; font-weight: 700;">
             Next Category <i class="fa-solid fa-chevron-right"></i>
-        </a>
-        {% else %}
+        </a> {% else %}
         <a href="{{ url_for('index') }}" class="explore-btn" style="text-decoration: none; font-weight: 700;">
             Go to Home <i class="fa-solid fa-house"></i>
-        </a>
-        {% endif %}
+        </a> {% endif %}
     </div>
 
 </main>
-{% endblock %}
-
-{% block scripts %}
+{% endblock %} {% block scripts %}
 <script>
     // State Variables
     let isMuted = false;
@@ -384,17 +396,18 @@
     let ringInterval = null;
 
     // Dynamic Python-to-JS mappings
+    const scammerName = {{ fraud.phone_caller | tojson }};
     const scammerMessages = {{ fraud.dialogue | tojson }};
     const initialOptions = {{ fraud.options | tojson }};
     const aggressiveDialogue = {{ fraud.aggressive_dialogue | tojson }};
-    const shareActionMsg = "{{ fraud.share_action_msg }}";
-    const refuseActionMsg = "{{ fraud.refuse_action_msg }}";
-    const badgeTitle = "{{ fraud.badge_title }}";
-    const fraudId = "{{ fraud_id }}";
+    const shareActionMsg = {{ fraud.share_action_msg | tojson }};
+    const refuseActionMsg = {{ fraud.refuse_action_msg | tojson }};
+    const badgeTitle = {{ fraud.badge_title | tojson }};
+    const fraudId = {{ fraud_id | tojson }};
 
     const quizAnswers = [
         {% for q in fraud.quiz %}
-        "{{ q.answer }}",
+            {{ q.answer | tojson }}{% if not loop.last %},{% endif %}
         {% endfor %}
     ];
 
@@ -402,7 +415,7 @@
         if (isMuted) return;
         try {
             if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                audioCtx = new(window.AudioContext || window.webkitAudioContext)();
             }
             let osc = audioCtx.createOscillator();
             let gainNode = audioCtx.createGain();
@@ -450,7 +463,7 @@
     // Initialize Simulator
     window.addEventListener('DOMContentLoaded', () => {
         startRingingSound();
-        
+
         // Stagger diagram scrolling items animations on scroll load
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -459,7 +472,9 @@
                     entry.target.style.transform = 'translateY(0)';
                 }
             });
-        }, { threshold: 0.15 });
+        }, {
+            threshold: 0.15
+        });
 
         document.querySelectorAll('.animate-scroll-item').forEach(item => {
             item.style.opacity = '0.4';
@@ -483,7 +498,7 @@
         document.getElementById('phase-ringing').style.display = 'none';
         document.getElementById('phase-conversation').style.display = 'flex';
         updateSimulatorProgress(25);
-        
+
         // Start conversation dynamically
         appendMessage('scammer', scammerMessages[0], 0);
         appendMessage('scammer', scammerMessages[1], 1500);
@@ -503,8 +518,7 @@
         setTimeout(() => {
             const container = document.getElementById('chat-messages-container');
             const typing = document.getElementById('typing-indicator');
-            
-            // Show typing indicator
+
             if (sender === 'scammer') {
                 typing.style.display = 'flex';
                 container.scrollTop = container.scrollHeight;
@@ -512,35 +526,36 @@
 
             setTimeout(() => {
                 typing.style.display = 'none';
-                
+                const timeStamp = formatTimestamp();
                 const bubble = document.createElement('div');
                 bubble.className = `chat-bubble bubble-${sender}`;
                 bubble.style.padding = '14px 18px';
-                bubble.style.borderRadius = '16px';
-                bubble.style.maxWidth = '75%';
+                bubble.style.borderRadius = '18px';
+                bubble.style.maxWidth = '76%';
                 bubble.style.fontSize = '0.95rem';
-                bubble.style.lineHeight = '1.5';
+                bubble.style.lineHeight = '1.6';
                 bubble.style.animation = 'bubbleEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both';
+                bubble.style.position = 'relative';
 
                 if (sender === 'scammer') {
                     bubble.style.alignSelf = 'flex-start';
-                    bubble.style.background = 'rgba(230,126,34,0.06)';
-                    bubble.style.border = '1px solid rgba(230,126,34,0.15)';
+                    bubble.style.background = 'rgba(230,126,34,0.1)';
+                    bubble.style.border = '1px solid rgba(230,126,34,0.18)';
                     bubble.style.color = 'var(--dark-text)';
-                    bubble.innerHTML = `<strong>Bank Security:</strong><br>${text}`;
+                    bubble.innerHTML = `<div style="font-weight:700; margin-bottom: 8px;">${scammerName}</div><div>${text}</div><div class="message-meta"><span class="message-timestamp">${timeStamp}</span></div>`;
                     playSyntheticBeep(600, 0.08);
                 } else {
                     bubble.style.alignSelf = 'flex-end';
                     bubble.style.background = 'var(--primary-color)';
                     bubble.style.color = 'white';
-                    bubble.innerHTML = `<strong>You:</strong><br>${text}`;
+                    bubble.innerHTML = `<div style="font-weight:700; margin-bottom: 8px; color: rgba(255,255,255,0.95);">You</div><div>${text}</div><div class="message-meta"><span class="message-timestamp">${timeStamp}</span></div>`;
                 }
 
                 container.appendChild(bubble);
                 container.scrollTop = container.scrollHeight;
 
                 if (callback) callback();
-            }, 800); // simulation typing delay
+            }, 800);
 
         }, delay);
     }
@@ -549,7 +564,7 @@
     function showResponseOptions(options) {
         const grid = document.getElementById('chat-options-grid');
         grid.innerHTML = '';
-        
+
         options.forEach(opt => {
             const btn = document.createElement('button');
             btn.className = 'option-btn';
@@ -561,6 +576,15 @@
             btn.onclick = () => handleUserChoice(opt.action, opt.text);
             grid.appendChild(btn);
         });
+    }
+
+    function formatTimestamp() {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const suffix = hours >= 12 ? 'PM' : 'AM';
+        const hour12 = hours % 12 || 12;
+        return `${hour12}:${minutes} ${suffix}`;
     }
 
     // Branch Logic Handler
@@ -575,24 +599,25 @@
                     transitionToOutcome('scammed');
                 }, 1500);
             });
-        } 
-        else if (action === 'ask_why') {
+        } else if (action === 'ask_why') {
             updateSimulatorProgress(45);
             currentAggressiveTries++;
-            
+
             let responseMsg = aggressiveDialogue[0];
             if (currentAggressiveTries > 1) {
                 responseMsg = aggressiveDialogue[1];
             }
 
             appendMessage('scammer', responseMsg, 1200, () => {
-                showResponseOptions([
-                    { text: "✅ Okay, I will authorize verification.", action: 'share' },
-                    { text: "❌ Still, I won't share passwords. I'm calling the official support desks.", action: 'refuse' }
-                ]);
+                showResponseOptions([{
+                    text: "✅ Okay, I will authorize verification.",
+                    action: 'share'
+                }, {
+                    text: "❌ Still, I won't share passwords. I'm calling the official support desks.",
+                    action: 'refuse'
+                }]);
             });
-        } 
-        else if (action === 'refuse') {
+        } else if (action === 'refuse') {
             updateSimulatorProgress(100);
             appendMessage('scammer', refuseActionMsg, 1200, () => {
                 setTimeout(() => {
@@ -605,7 +630,7 @@
     // Transition between phases
     function transitionToOutcome(outcome) {
         document.getElementById('phase-conversation').style.display = 'none';
-        
+
         if (outcome === 'scammed') {
             document.getElementById('outcome-scammed').style.display = 'flex';
             playSyntheticBeep(220, 0.4);
@@ -633,7 +658,7 @@
                 chk.closest('.checklist-item-wrapper').style.borderColor = 'rgba(0,0,0,0.06)';
             }
         });
-        
+
         const doneBtn = document.getElementById('sim-recover-done-btn');
         if (count === checks.length) {
             doneBtn.disabled = false;
@@ -666,7 +691,7 @@
         document.getElementById('outcome-safe').style.display = 'none';
         document.getElementById('phase-conversation').style.display = 'none';
         document.getElementById('chat-messages-container').innerHTML = '';
-        
+
         // Reset checklist checks
         document.querySelectorAll('.emergency-check').forEach(chk => {
             chk.checked = false;
@@ -687,7 +712,7 @@
             solved.push(fraudId);
             localStorage.setItem('cybersafe_solved_scenarios', JSON.stringify(solved));
         }
-        
+
         const trackerText = document.getElementById('tracker-text');
         if (trackerText) {
             trackerText.textContent = `Scenarios Solved: ${solved.length} / 8`;
@@ -719,10 +744,11 @@
         }
 
         let animationFrame;
+
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             let active = false;
-            
+
             particles.forEach((p, idx) => {
                 p.tiltAngle += p.tiltAngleIncremental;
                 p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
@@ -765,7 +791,7 @@
 
         const correctAnswer = quizAnswers[qNum - 1];
         const isCorrect = selected === correctAnswer;
-        
+
         if (isCorrect) {
             quizScore++;
             document.getElementById('quiz-score-value').textContent = quizScore;
@@ -789,7 +815,7 @@
             nextBtn.style.marginTop = '20px';
             nextBtn.style.fontSize = '0.85rem';
             nextBtn.style.padding = '10px 22px';
-            
+
             if (qNum < 5) {
                 nextBtn.innerHTML = `Next Situation <i class="fa-solid fa-arrow-right"></i>`;
                 nextBtn.onclick = () => {
@@ -817,17 +843,17 @@
         quizScore = 0;
         document.getElementById('quiz-score-value').textContent = 0;
         answeredQuestions.clear();
-        
+
         document.getElementById('quiz-report-card').style.display = 'none';
-        
+
         for (let i = 1; i <= 5; i++) {
             const card = document.getElementById(`quiz-q-${i}`);
             card.style.display = i === 1 ? 'block' : 'none';
-            
+
             const feedback = document.getElementById(`quiz-feedback-${i}`);
             feedback.style.display = 'none';
             feedback.innerHTML = '';
-            
+
             const buttons = card.querySelectorAll('.option-btn');
             buttons.forEach(btn => {
                 btn.disabled = false;

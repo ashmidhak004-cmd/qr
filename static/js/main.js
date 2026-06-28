@@ -3,7 +3,7 @@
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-    const totalScenarios = 8;
+    const totalScenarios = 13;
 
     // 1. Load Solved Scenarios from LocalStorage
     let solvedScenarios = new Set();
